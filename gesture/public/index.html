@@ -1,9 +1,10 @@
+```
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GestureSlide</title>
+  <title>ApontAI — Studio de Apresentações</title>
   <script src="/socket.io/socket.io.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -346,21 +347,73 @@
       font-weight: 600;
       color: var(--muted);
     }
+
+/* ── ApontAI · Dark Premium visual refresh ── */
+:root {
+  --blue:#8b8cff; --blue-lt:#1c2139; --blue-mid:#272e4c;
+  --blue-bdr:#333b58; --text:#edf0ff; --muted:#9ca8c4;
+  --white:#171c2d; --bg:#0c1020; --green:#39dba2;
+  --red:#ff5468; --radius:16px;
+}
+body {background:var(--bg);color:var(--text);font-family:Inter,'Segoe UI',system-ui,sans-serif;}
+.sidebar {width:272px;padding:25px 17px;gap:14px;background:#121729;border-right:1px solid #28304a;}
+.logo {font-size:23px;letter-spacing:-.7px;padding:4px 7px 24px;color:#f7f8ff;border-bottom:1px solid #2a314a;align-items:center;}
+.logo-dot {width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,#6d73ff,#bd63ef);box-shadow:0 6px 20px #676aff55;position:relative;}
+.logo-dot:after {content:'✦';position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:19px;}
+.logo-accent {color:#a5a6ff;} .logo small {display:block;color:#7886a8;font-size:9px;letter-spacing:1.9px;text-transform:uppercase;font-weight:700;margin-top:1px;}
+.section-label {font-size:10px;letter-spacing:1.8px;color:#8290b3;padding:8px 7px 1px;}
+.upload-zone {padding:22px 12px;background:linear-gradient(145deg,#202748,#1a2036);border:1.5px dashed #6773b2;border-radius:15px;}
+.upload-zone:hover {background:#283256;border-color:#a3a7ff;transform:translateY(-1px);}
+.upload-zone p {color:#e1e3ff;font-size:13px;} .upload-zone span {font-size:10px;line-height:1.7;}
+.btn {background:#1c2338;color:#d9e0ff;border:1px solid #303954;padding:12px 13px;border-radius:11px;font-weight:600;}
+.btn:hover {background:#293252;border-color:#7077b2;} .btn.active {background:#555ae5;border-color:#7478f5;}
+.btn.danger {background:#301d30;border-color:#583044;color:#ff9cad;} .btn.danger:hover {background:#48243a;}
+.slide-list {max-height:280px;gap:7px;} .slide-item {border-radius:11px;padding:10px 11px;color:#9aa8c9;}
+.slide-item:hover {background:#252d48;color:#f1f2ff;} .slide-item.active {background:#292f58;border-color:#6769be;color:#d5d5ff;}
+.slide-item .num {background:#30385a;color:#b3b8ff;} .slide-item.active .num {background:#6568ec;color:white;}
+.status-bar {background:#191f33;border:1px solid #2d3550;border-radius:13px;padding:13px;}
+.status-row {color:#a3afc9;font-size:11px;margin-bottom:8px;}
+.topbar {background:#121729;border-color:#29304a;padding:15px 25px;min-height:70px;}
+.gesture-pill {background:#232b47;border:1px solid #39436b;color:#c9d1ff;padding:9px 16px;}
+.gesture-pill.flash {background:#5e63df;border-color:#888aff;}
+.counter {background:#242b43;border:1px solid #39415d;color:#d7dfff;padding:8px 16px;}
+.mode-badge.draw {background:#39234a;border-color:#69458a;color:#e5b6ff;}
+.mode-badge.laser {background:#3e2431;border-color:#774458;color:#ffb1bd;}
+.stage {background:radial-gradient(ellipse at 50% 38%,#20294a 0%,#11172a 52%,#0e1323 100%);padding:30px;}
+.empty-state {gap:17px;} .empty-icon {width:90px;height:90px;border:1px solid #424c73;background:linear-gradient(145deg,#293254,#1b2138);border-radius:26px;font-size:39px;}
+.empty-state h2 {font-size:22px;color:#f1f3ff;} .empty-state p {color:#a3aec9;max-width:340px;font-size:14px;}
+.slide-wrapper {max-width:min(1100px,100%);border-radius:15px;border:1px solid #46506f;box-shadow:0 30px 80px #0008,0 0 0 8px #ffffff06;}
+.controls {background:#141a2c;border-color:#2a324d;padding:14px 24px;gap:9px;flex-wrap:wrap;}
+.ctrl-btn {background:#242c46;color:#e0e5ff;border:1px solid #384361;border-radius:10px;padding:10px 15px;}
+.ctrl-btn:hover {background:#303c5f;border-color:#6c77b5;}
+.ctrl-btn.draw {background:#342542;border-color:#62477b;color:#e5b7ff;}
+.ctrl-btn.draw.active {background:#8b54d6;border-color:#aa77f4;}
+.ctrl-btn.laser {background:#39222f;border-color:#6a394b;color:#ffb4c1;}
+.ctrl-btn.laser.active {background:#d94867;border-color:#ff6684;}
+.ctrl-btn.clear {background:#1c3536;border-color:#315d58;color:#7ce2c1;}
+.ctrl-btn.clear:hover {background:#24514b;}
+.ctrl-counter {color:#abb7d3;} #uploadFeedback {font-size:11px;color:#b2baff;line-height:1.5;min-height:0;}
+#uploadFeedback:empty {display:none;}
+#laserDot {background:#ff3b51;box-shadow:0 0 12px 4px #ff405988;}
+@media (max-width:900px) {.sidebar{width:210px;padding:18px 11px}.stage{padding:14px}.topbar{padding:12px}.controls{padding:10px}.ctrl-btn{padding:9px 11px}}
+@media (max-width:650px) {body{flex-direction:column;overflow:auto;height:100dvh}.sidebar{width:100%;max-height:230px;overflow:auto;border-right:0;border-bottom:1px solid #303953}.main{min-height:480px;overflow:visible}.stage{min-height:300px}.topbar{gap:6px;flex-wrap:wrap}.controls{justify-content:center}.ctrl-spacer{display:none}}
+
   </style>
 </head>
 <body>
 
 <!-- ── SIDEBAR ───────────────────────────────── -->
 <aside class="sidebar">
-  <div class="logo"><div class="logo-dot"></div>GestureSlide</div>
+  <div class="logo"><div class="logo-dot"></div><span>Apont<span class="logo-accent">AI</span><small>Presentation Studio</small></span></div>
 
-  <div class="section-label">Slides</div>
+  <div class="section-label">Biblioteca de slides</div>
   <label class="upload-zone" for="fileInput">
-    <p>+ Adicionar slides</p>
-    <span>PNG, JPG, WebP,PPTX</span>
+    <p>↑ Adicionar apresentação</p>
+    <span>PNG, JPG, WebP, GIF, BMP, PPTX, PDF</span>
   </label>
-  <input type="file" id="fileInput" accept="image/*" multiple>
+  <input type="file" id="fileInput" accept="image/*,.pptx,.ppt,.pdf" multiple>
 
+  <div id="uploadFeedback" role="status" aria-live="polite"></div>
   <div class="slide-list" id="slideList">
     <div style="font-size:12px;color:var(--muted);padding:4px 8px">Nenhum slide carregado</div>
   </div>
@@ -369,7 +422,7 @@
     <span class="btn-icon">🗑️</span> Limpar tudo
   </button>
 
-  <div class="section-label">Controles</div>
+  <div class="section-label">Ferramentas</div>
   <button class="btn" id="btnDraw" onclick="toggleMode('draw')">
     <span class="btn-icon">✏️</span> Modo desenho
   </button>
@@ -412,8 +465,8 @@
     <!-- Estado vazio -->
     <div class="empty-state" id="emptyState">
       <div class="empty-icon">🖼️</div>
-      <h2>Nenhum slide carregado</h2>
-      <p>Use o painel lateral para fazer upload das imagens dos seus slides.</p>
+      <h2>Sua apresentação começa aqui</h2>
+      <p>Adicione imagens ou uma apresentação para começar a controlar seus slides com gestos.</p>
     </div>
 
     <!-- Slide + canvas -->
@@ -457,7 +510,7 @@ const state = {
 // ── Canvas ────────────────────────────────────
 const canvas = document.getElementById('drawCanvas');
 const ctx = canvas.getContext('2d');
-ctx.strokeStyle = '#2563eb';
+ctx.strokeStyle = '#ff303e';
 ctx.lineWidth = 3;
 ctx.lineCap = 'round';
 ctx.lineJoin = 'round';
@@ -521,7 +574,7 @@ socket.on('cursor', (data) => {
 
 // Ponto de desenho
 socket.on('draw_point', (data) => {
-  if (!state.drawMode) return;
+  if (!state.drawMode) { state.drawing = false; return; }
   const w = canvas.width, h = canvas.height;
   const x = data.x * w, y = data.y * h;
   if (data.active) {
@@ -548,10 +601,14 @@ document.getElementById('fileInput').addEventListener('change', async (e) => {
 
   const form = new FormData();
   files.forEach(f => form.append('slides', f));
+  const feedback = document.getElementById('uploadFeedback');
+  feedback.textContent = 'Carregando arquivos…';
 
   try {
     const res = await fetch('/upload', { method: 'POST', body: form });
     const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || data.message || 'Upload não aceito pelo servidor');
+    feedback.textContent = 'Arquivos carregados com sucesso';
     if (data.success) {
       state.slides = data.slides;
       state.current = 0;
@@ -560,6 +617,7 @@ document.getElementById('fileInput').addEventListener('change', async (e) => {
     }
   } catch (err) {
     console.error('Erro no upload:', err);
+    feedback.textContent = 'Erro: ' + err.message;
   }
 
   e.target.value = '';
@@ -643,6 +701,7 @@ function toggleMode(mode) {
 function applyMode(mode, on) {
   if (mode === 'draw') {
     state.drawMode = on;
+    if (!on) state.drawing = false;
     if (on) { state.laserMode = false; applyMode('laser', false); }
     document.getElementById('btnDraw').classList.toggle('active', on);
     document.getElementById('ctrlDraw').classList.toggle('active', on);
@@ -698,6 +757,7 @@ function moveLaser(nx, ny) {
 // ── Canvas utils ──────────────────────────────
 function clearCanvas() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  state.drawing = false;
 }
 
 // ── Webcam ────────────────────────────────────
