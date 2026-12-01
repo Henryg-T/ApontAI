@@ -1,0 +1,8 @@
+# Dependências Python do ApontaAÍ
+# Recomendado: Python 3.12 (64 bits)
+# python -m pip install --upgrade pip
+# pip install -r requirements.txt
+
+mediapipe
+opencv-python
+python-socketio[client]

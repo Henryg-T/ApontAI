@@ -1,5 +1,8 @@
 {
   "dependencies": {
-    "cors": "^2.8.6"
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.26.0"
   }
 }
